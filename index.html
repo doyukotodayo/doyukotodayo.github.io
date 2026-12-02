@@ -1,1 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>電脳虚無空間 ～観測者の記録～ Ver.0.94β</title>
+<style>
+  body {
+    background-color: #000011;
+    color: #cccccc;
+    font-family: "ＭＳ Ｐゴシック", "MS PGothic", Osaka, sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    cursor: crosshair;
+  }
+  a:link { color: #00ffff; text-decoration: underline; }
+  a:visited { color: #ff00ff; text-decoration: underline; }
+  a:hover { color: #ffff00; background-color: #330033; text-decoration: none; }
+  
+  .blink {
+    animation: blinker 1.2s step-start infinite;
+  }
+  @keyframes blinker {
+    50% { opacity: 0; }
+  }
 
+  table.main-frame {
+    width: 760px;
+    border-collapse: collapse;
+    border: 2px ridge #666699;
+    background-color: #050518;
+  }
+  td.sidebar {
+    width: 170px;
+    vertical-align: top;
+    border-right: 2px groove #666699;
+    padding: 10px;
+    background-color: #02020c;
+  }
+  td.content {
+    width: 590px;
+    vertical-align: top;
+    padding: 15px;
+  }
+  .counter-box {
+    border: 2px inset #888888;
+    background-color: #000000;
+    color: #00ff00;
+    font-family: "Courier New", monospace;
+    font-weight: bold;
+    padding: 2px 6px;
+    letter-spacing: 2px;
+  }
+  .secret-text {
+    color: #050518; /* 背景色と同化（ドラッグで反転すると読める） */
+    font-size: 11px;
+  }
+  .log-box {
+    width: 100%;
+    height: 120px;
+    background-color: #000000;
+    color: #99cc99;
+    border: 1px inset #666666;
+    font-size: 11px;
+    overflow-y: scroll;
+    padding: 5px;
+    box-sizing: border-box;
+  }
+  hr.retro {
+    border: 0;
+    height: 1px;
+    background-image: linear-gradient(to right, rgba(0, 255, 255, 0), rgba(0, 255, 255, 0.75), rgba(0, 255, 255, 0));
+  }
+  .ascii-art {
+    font-family: "ＭＳ ゴシック", "MS Gothic", monospace;
+    font-size: 12px;
+    line-height: 1.1;
+    color: #8888ff;
+    white-space: pre;
+  }
+</style>
+<script>
+  // 2000年代風：右クリック禁止（風）スクリプト
+  document.oncontextmenu = function() {
+    alert("【警告】このページのソースおよび無意味なテキストの無断転載を禁じます。\n観測者は常に見ています。");
+    return false;
+  };
+  // キリ番判定ギミック
+  window.onload = function() {
+    var count = Math.floor(Math.random() * 90000) + 10000;
+    document.getElementById("counter").innerText = ("000000" + count).slice(-6);
+  };
+</script>
+</head>
+<body>
+
+<center>
+  <br>
+  <!-- 流れる文字（当時の定番） -->
+  <marquee width="760" scrollamount="4" bgcolor="#111133" style="border: 1px solid #444488; color: #ffff00; font-size: 12px;">
+    ★★★ ようこそ『電脳虚無空間』へ。あなたは迷い込みました。キリ番（55555、66666、77777）を踏んだ方は必ずBBSにて自己申告してください。踏み逃げ厳禁！！ ★★★
+  </marquee>
+  <br><br>
+
+  <table class="main-frame">
+    <tr>
+      <td colspan="2" align="center" style="border-bottom: 2px groove #666699; padding: 15px; background-color: #0a0a2a;">
+        <font size="5" color="#00ffff"><b>† 電脳虚無空間 ～観測者の記録～ †</b></font><br>
+        <font size="1" color="#8888aa">SINCE 2001.04.01 / LAST UPDATE: 2003.11.29 (AM 03:44)</font><br><br>
+        あなたは <span id="counter" class="counter-box">048291</span> 人目の迷い人です。<br>
+        <font size="1" color="#ff6666" class="blink">※現在、第4観測所との通信が不安定になっています。</font>
+      </td>
+    </tr>
+    <tr>
+      <!-- 左側メニューフレーム風 -->
+      <td class="sidebar">
+        <b>■ MENU ■</b><br>
+        <hr class="retro">
+        ・<a href="#top">トップページ</a><br>
+        ・<a href="#about">ここは何？</a><br>
+        ・<a href="#log1">観測記録：壱</a><br>
+        ・<a href="#log2">観測記録：弐</a><br>
+        ・<a href="#dictionary">虚無用語辞典</a><br>
+        ・<a href="#bbs" onclick="alert('現在BBSは管理人の精神状態により閉鎖中です。'); return false;">虚無BBS</a> <font color="#ff0000" size="1">閉鎖</font><br>
+        ・<a href="#link">相互リンク</a><br>
+        <br>
+        <b>■ STATUS ■</b><br>
+        <hr class="retro">
+        <font size="1">
+          管理人：K（無職）<br>
+          生息地：日本のどこか<br>
+          使用PC：Pentium III<br>
+          回線：ISDN 64k<br>
+          好きなもの：深夜の自販機、静電気<br>
+          嫌いなもの：現実、朝陽<br>
+        </font>
+        <br>
+        <!-- 88x31 バナー風 -->
+        <div style="border: 1px solid #666699; width: 88px; height: 31px; background: #000033; text-align: center; line-height: 14px; font-size: 9px; color: #00ffff; margin: 0 auto;">
+          電脳虚無空間<br>
+          <span style="color:#ffff00;">LINK FREE</span>
+        </div>
+        <center><font size="1">↑直リン禁止！</font></center>
+        <br>
+        <font size="1" color="#666666">
+          ※このサイトはIE5.5以上、解像度800×600で最適化されています。Netscapeではレイアウトが崩れる可能性があります。
+        </font>
+      </td>
+
+      <!-- 右側メインコンテンツ（大容量テキスト） -->
+      <td class="content">
+        <a name="about"></a>
+        <font color="#ffff00"><b>◆ はじめに（初めてここに来た人へ）</b></font>
+        <hr class="retro">
+        <p>
+          検索エンジンから来た人、リンクを辿って来た人、あるいはURLを適当に打ち込んで偶然辿り着いてしまった人へ。<br>
+          ここは「意味のないこと」を「極めて真剣に」記録し続けるだけの個人サイトです。<br>
+          攻略情報も、便利なフリーソフトも、ましてや癒やし画像なども一切置いていません。<br>
+          あるのは、管理人が深夜3時にコンビニで買ったぬるい缶コーヒーを飲みながら書き殴った膨大なテキストと、行き場のない思考の残骸だけです。<br>
+          ブラウザの「戻る」ボタンを押すなら今のうちです。
+        </p>
+        <p class="secret-text">
+          ※ここまで読んでしまったあなたへ。実はこのサイトのHTMLソースには何の意味もありません。ただ時間を無駄にするための装置です。おめでとうございます。
+        </p>
+
+        <br>
+        <a name="log1"></a>
+        <font color="#00ffff"><b>◆ 観測記録：壱『深夜の信号機は誰のために点滅しているのか』</b></font>
+        <hr class="retro">
+        <p>
+          午前3時15分。国道沿いの歩道橋の上から交差点を見下ろす。<br>
+          車は一台も通らない。歩行者もいない。野良猫すら寝静まっている。<br>
+          それなのに、信号機は律儀に「青→黄→赤」のサイクルを繰り返している。<br>
+          <br>
+          誰が見ているわけでもないのに、なぜ彼らはルールを守り続けるのか？<br>
+          もし私が目を逸らした瞬間、信号機はすべて「紫」や「透明」に変わっているのではないか。<br>
+          「観測されていないものは存在しない」という量子力学の話を思い出す。<br>
+          つまり、私が今この交差点を監視し続けているからこそ、この世界の交通ルールは辛うじて維持されているのだ。<br>
+          私が眠りについた瞬間、世界は一度リセットされ、朝になると何事もなかったかのように再構築される。<br>
+          その証拠に、昨日までそこにあったはずの電柱の傷が、今朝見るとわずかに右へ3ミリずれていた。誰も気づいていない。気づいているのは私だけだ。
+        </p>
+
+        <div class="ascii-art">
