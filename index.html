@@ -1,184 +1,253 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<title>電脳虚無空間 ～観測者の記録～ Ver.0.94β</title>
-<style>
-  body {
-    background-color: #000011;
-    color: #cccccc;
-    font-family: "ＭＳ Ｐゴシック", "MS PGothic", Osaka, sans-serif;
-    font-size: 13px;
-    line-height: 1.6;
-    margin: 0;
-    padding: 0;
-    cursor: crosshair;
-  }
-  a:link { color: #00ffff; text-decoration: underline; }
-  a:visited { color: #ff00ff; text-decoration: underline; }
-  a:hover { color: #ffff00; background-color: #330033; text-decoration: none; }
-  
-  .blink {
-    animation: blinker 1.2s step-start infinite;
-  }
-  @keyframes blinker {
-    50% { opacity: 0; }
-  }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>サイトタイトル | キャッチコピー</title>
+  <style>
+    /* 全体の基本設定 */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      line-height: 1.7;
+      color: #333;
+      background-color: #f9f9f9;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
 
-  table.main-frame {
-    width: 760px;
-    border-collapse: collapse;
-    border: 2px ridge #666699;
-    background-color: #050518;
-  }
-  td.sidebar {
-    width: 170px;
-    vertical-align: top;
-    border-right: 2px groove #666699;
-    padding: 10px;
-    background-color: #02020c;
-  }
-  td.content {
-    width: 590px;
-    vertical-align: top;
-    padding: 15px;
-  }
-  .counter-box {
-    border: 2px inset #888888;
-    background-color: #000000;
-    color: #00ff00;
-    font-family: "Courier New", monospace;
-    font-weight: bold;
-    padding: 2px 6px;
-    letter-spacing: 2px;
-  }
-  .secret-text {
-    color: #050518; /* 背景色と同化（ドラッグで反転すると読める） */
-    font-size: 11px;
-  }
-  .log-box {
-    width: 100%;
-    height: 120px;
-    background-color: #000000;
-    color: #99cc99;
-    border: 1px inset #666666;
-    font-size: 11px;
-    overflow-y: scroll;
-    padding: 5px;
-    box-sizing: border-box;
-  }
-  hr.retro {
-    border: 0;
-    height: 1px;
-    background-image: linear-gradient(to right, rgba(0, 255, 255, 0), rgba(0, 255, 255, 0.75), rgba(0, 255, 255, 0));
-  }
-  .ascii-art {
-    font-family: "ＭＳ ゴシック", "MS Gothic", monospace;
-    font-size: 12px;
-    line-height: 1.1;
-    color: #8888ff;
-    white-space: pre;
-  }
-</style>
-<script>
-  // 2000年代風：右クリック禁止（風）スクリプト
-  document.oncontextmenu = function() {
-    alert("【警告】このページのソースおよび無意味なテキストの無断転載を禁じます。\n観測者は常に見ています。");
-    return false;
-  };
-  // キリ番判定ギミック
-  window.onload = function() {
-    var count = Math.floor(Math.random() * 90000) + 10000;
-    document.getElementById("counter").innerText = ("000000" + count).slice(-6);
-  };
-</script>
+    /* ヘッダー */
+    header {
+      background-color: #fff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #2563eb;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+    nav a:hover {
+      color: #2563eb;
+    }
+
+    /* メインビジュアル（ヒーローエリア） */
+    .hero {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      text-align: center;
+      padding: 80px 20px;
+    }
+    .hero h1 {
+      font-size: 2.2rem;
+      margin-bottom: 15px;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+      opacity: 0.9;
+    }
+    .btn {
+      display: inline-block;
+      background-color: #fff;
+      color: #2563eb;
+      padding: 12px 30px;
+      border-radius: 5px;
+      font-weight: bold;
+      transition: opacity 0.3s;
+    }
+    .btn:hover {
+      opacity: 0.85;
+    }
+
+    /* 共通セクション設定 */
+    section {
+      max-width: 1000px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+    h2 {
+      text-align: center;
+      font-size: 1.8rem;
+      margin-bottom: 40px;
+      position: relative;
+    }
+    h2::after {
+      content: "";
+      display: block;
+      width: 50px;
+      height: 3px;
+      background-color: #2563eb;
+      margin: 10px auto 0;
+    }
+
+    /* サービス・特徴（3カラムカード） */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: #2563eb;
+    }
+
+    /* 会社概要・プロフィール表 */
+    .info-table {
+      width: 100%;
+      background-color: #fff;
+      border-collapse: collapse;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .info-table th, .info-table td {
+      padding: 15px 20px;
+      border-bottom: 1px solid #eee;
+      text-align: left;
+    }
+    .info-table th {
+      width: 30%;
+      background-color: #f4f6f9;
+    }
+
+    /* お問い合わせ */
+    .contact-box {
+      background-color: #fff;
+      padding: 40px 20px;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .contact-box .btn {
+      background-color: #2563eb;
+      color: #fff;
+      margin-top: 20px;
+    }
+
+    /* フッター */
+    footer {
+      background-color: #222;
+      color: #aaa;
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 0.9rem;
+    }
+
+    /* スマホ向け調整 */
+    @media (max-width: 600px) {
+      .header-inner {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .hero h1 {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
 </head>
 <body>
 
-<center>
-  <br>
-  <!-- 流れる文字（当時の定番） -->
-  <marquee width="760" scrollamount="4" bgcolor="#111133" style="border: 1px solid #444488; color: #ffff00; font-size: 12px;">
-    ★★★ ようこそ『電脳虚無空間』へ。あなたは迷い込みました。キリ番（55555、66666、77777）を踏んだ方は必ずBBSにて自己申告してください。踏み逃げ厳禁！！ ★★★
-  </marquee>
-  <br><br>
+  <!-- ヘッダー -->
+  <header>
+    <div class="header-inner">
+      <a href="#" class="logo">LOGO / サイト名</a>
+      <nav>
+        <ul>
+          <li><a href="#service">サービス</a></li>
+          <li><a href="#about">概要</a></li>
+          <li><a href="#contact">お問い合わせ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-  <table class="main-frame">
-    <tr>
-      <td colspan="2" align="center" style="border-bottom: 2px groove #666699; padding: 15px; background-color: #0a0a2a;">
-        <font size="5" color="#00ffff"><b>† 電脳虚無空間 ～観測者の記録～ †</b></font><br>
-        <font size="1" color="#8888aa">SINCE 2001.04.01 / LAST UPDATE: 2003.11.29 (AM 03:44)</font><br><br>
-        あなたは <span id="counter" class="counter-box">048291</span> 人目の迷い人です。<br>
-        <font size="1" color="#ff6666" class="blink">※現在、第4観測所との通信が不安定になっています。</font>
-      </td>
-    </tr>
-    <tr>
-      <!-- 左側メニューフレーム風 -->
-      <td class="sidebar">
-        <b>■ MENU ■</b><br>
-        <hr class="retro">
-        ・<a href="#top">トップページ</a><br>
-        ・<a href="#about">ここは何？</a><br>
-        ・<a href="#log1">観測記録：壱</a><br>
-        ・<a href="#log2">観測記録：弐</a><br>
-        ・<a href="#dictionary">虚無用語辞典</a><br>
-        ・<a href="#bbs" onclick="alert('現在BBSは管理人の精神状態により閉鎖中です。'); return false;">虚無BBS</a> <font color="#ff0000" size="1">閉鎖</font><br>
-        ・<a href="#link">相互リンク</a><br>
-        <br>
-        <b>■ STATUS ■</b><br>
-        <hr class="retro">
-        <font size="1">
-          管理人：K（無職）<br>
-          生息地：日本のどこか<br>
-          使用PC：Pentium III<br>
-          回線：ISDN 64k<br>
-          好きなもの：深夜の自販機、静電気<br>
-          嫌いなもの：現実、朝陽<br>
-        </font>
-        <br>
-        <!-- 88x31 バナー風 -->
-        <div style="border: 1px solid #666699; width: 88px; height: 31px; background: #000033; text-align: center; line-height: 14px; font-size: 9px; color: #00ffff; margin: 0 auto;">
-          電脳虚無空間<br>
-          <span style="color:#ffff00;">LINK FREE</span>
-        </div>
-        <center><font size="1">↑直リン禁止！</font></center>
-        <br>
-        <font size="1" color="#666666">
-          ※このサイトはIE5.5以上、解像度800×600で最適化されています。Netscapeではレイアウトが崩れる可能性があります。
-        </font>
-      </td>
+  <!-- メインビジュアル -->
+  <div class="hero">
+    <h1>あなたのビジネスを次のステージへ</h1>
+    <p>ここにサービスやサイトのキャッチコピーが入ります。</p>
+    <a href="#contact" class="btn">お問い合わせはこちら</a>
+  </div>
 
-      <!-- 右側メインコンテンツ（大容量テキスト） -->
-      <td class="content">
-        <a name="about"></a>
-        <font color="#ffff00"><b>◆ はじめに（初めてここに来た人へ）</b></font>
-        <hr class="retro">
-        <p>
-          検索エンジンから来た人、リンクを辿って来た人、あるいはURLを適当に打ち込んで偶然辿り着いてしまった人へ。<br>
-          ここは「意味のないこと」を「極めて真剣に」記録し続けるだけの個人サイトです。<br>
-          攻略情報も、便利なフリーソフトも、ましてや癒やし画像なども一切置いていません。<br>
-          あるのは、管理人が深夜3時にコンビニで買ったぬるい缶コーヒーを飲みながら書き殴った膨大なテキストと、行き場のない思考の残骸だけです。<br>
-          ブラウザの「戻る」ボタンを押すなら今のうちです。
-        </p>
-        <p class="secret-text">
-          ※ここまで読んでしまったあなたへ。実はこのサイトのHTMLソースには何の意味もありません。ただ時間を無駄にするための装置です。おめでとうございます。
-        </p>
+  <!-- サービス・特徴 -->
+  <section id="service">
+    <h2>サービス・特徴</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>特徴 01</h3>
+        <p>ここにサービスや商品の強み・特徴を説明する文章を入れます。</p>
+      </div>
+      <div class="card">
+        <h3>特徴 02</h3>
+        <p>ここにサービスや商品の強み・特徴を説明する文章を入れます。</p>
+      </div>
+      <div class="card">
+        <h3>特徴 03</h3>
+        <p>ここにサービスや商品の強み・特徴を説明する文章を入れます。</p>
+      </div>
+    </div>
+  </section>
 
-        <br>
-        <a name="log1"></a>
-        <font color="#00ffff"><b>◆ 観測記録：壱『深夜の信号機は誰のために点滅しているのか』</b></font>
-        <hr class="retro">
-        <p>
-          午前3時15分。国道沿いの歩道橋の上から交差点を見下ろす。<br>
-          車は一台も通らない。歩行者もいない。野良猫すら寝静まっている。<br>
-          それなのに、信号機は律儀に「青→黄→赤」のサイクルを繰り返している。<br>
-          <br>
-          誰が見ているわけでもないのに、なぜ彼らはルールを守り続けるのか？<br>
-          もし私が目を逸らした瞬間、信号機はすべて「紫」や「透明」に変わっているのではないか。<br>
-          「観測されていないものは存在しない」という量子力学の話を思い出す。<br>
-          つまり、私が今この交差点を監視し続けているからこそ、この世界の交通ルールは辛うじて維持されているのだ。<br>
-          私が眠りについた瞬間、世界は一度リセットされ、朝になると何事もなかったかのように再構築される。<br>
-          その証拠に、昨日までそこにあったはずの電柱の傷が、今朝見るとわずかに右へ3ミリずれていた。誰も気づいていない。気づいているのは私だけだ。
-        </p>
+  <!-- 概要 -->
+  <section id="about">
+    <h2>概要・プロフィール</h2>
+    <table class="info-table">
+      <tr>
+        <th>名称 / 屋号</th>
+        <td>〇〇株式会社（または個人名）</td>
+      </tr>
+      <tr>
+        <th>所在地</th>
+        <td>〒000-0000 都道府県市区町村〇〇 1-2-3</td>
+      </tr>
+      <tr>
+        <th>事業内容</th>
+        <td>Web制作 / コンサルティング / 〇〇の販売</td>
+      </tr>
+    </table>
+  </section>
 
-        <div class="ascii-art">
+  <!-- お問い合わせ -->
+  <section id="contact">
+    <h2>お問い合わせ</h2>
+    <div class="contact-box">
+      <p>ご質問やご相談など、お気軽にお問い合わせください。</p>
+      <a href="mailto:info@example.com" class="btn">メールを送る</a>
+    </div>
+  </section>
+
+  <!-- フッター -->
+  <footer>
+    <p>&copy; 2026 サイト名 All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
