@@ -3,250 +3,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>サイトタイトル | キャッチコピー</title>
-  <style>
-    /* 全体の基本設定 */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-    body {
-      font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
-      line-height: 1.7;
-      color: #333;
-      background-color: #f9f9f9;
-    }
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    /* ヘッダー */
-    header {
-      background-color: #fff;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    .header-inner {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 15px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .logo {
-      font-size: 1.4rem;
-      font-weight: bold;
-      color: #2563eb;
-    }
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 20px;
-    }
-    nav a:hover {
-      color: #2563eb;
-    }
-
-    /* メインビジュアル（ヒーローエリア） */
-    .hero {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: #fff;
-      text-align: center;
-      padding: 80px 20px;
-    }
-    .hero h1 {
-      font-size: 2.2rem;
-      margin-bottom: 15px;
-    }
-    .hero p {
-      font-size: 1.1rem;
-      margin-bottom: 30px;
-      opacity: 0.9;
-    }
-    .btn {
-      display: inline-block;
-      background-color: #fff;
-      color: #2563eb;
-      padding: 12px 30px;
-      border-radius: 5px;
-      font-weight: bold;
-      transition: opacity 0.3s;
-    }
-    .btn:hover {
-      opacity: 0.85;
-    }
-
-    /* 共通セクション設定 */
-    section {
-      max-width: 1000px;
-      margin: 60px auto;
-      padding: 0 20px;
-    }
-    h2 {
-      text-align: center;
-      font-size: 1.8rem;
-      margin-bottom: 40px;
-      position: relative;
-    }
-    h2::after {
-      content: "";
-      display: block;
-      width: 50px;
-      height: 3px;
-      background-color: #2563eb;
-      margin: 10px auto 0;
-    }
-
-    /* サービス・特徴（3カラムカード） */
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-    }
-    .card {
-      background-color: #fff;
-      padding: 30px;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-    }
-    .card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 10px;
-      color: #2563eb;
-    }
-
-    /* 会社概要・プロフィール表 */
-    .info-table {
-      width: 100%;
-      background-color: #fff;
-      border-collapse: collapse;
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-    }
-    .info-table th, .info-table td {
-      padding: 15px 20px;
-      border-bottom: 1px solid #eee;
-      text-align: left;
-    }
-    .info-table th {
-      width: 30%;
-      background-color: #f4f6f9;
-    }
-
-    /* お問い合わせ */
-    .contact-box {
-      background-color: #fff;
-      padding: 40px 20px;
-      border-radius: 8px;
-      text-align: center;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-    }
-    .contact-box .btn {
-      background-color: #2563eb;
-      color: #fff;
-      margin-top: 20px;
-    }
-
-    /* フッター */
-    footer {
-      background-color: #222;
-      color: #aaa;
-      text-align: center;
-      padding: 30px 20px;
-      font-size: 0.9rem;
-    }
-
-    /* スマホ向け調整 */
-    @media (max-width: 600px) {
-      .header-inner {
-        flex-direction: column;
-        gap: 10px;
-      }
-      .hero h1 {
-        font-size: 1.7rem;
-      }
-    }
-  </style>
+  <title>無題のサイト</title>
 </head>
 <body>
 
-  <!-- ヘッダー -->
   <header>
-    <div class="header-inner">
-      <a href="#" class="logo">LOGO / サイト名</a>
-      <nav>
-        <ul>
-          <li><a href="#service">サービス</a></li>
-          <li><a href="#about">概要</a></li>
-          <li><a href="#contact">お問い合わせ</a></li>
-        </ul>
-      </nav>
-    </div>
+    <h1>サイト名</h1>
+    <p>ここには何もない。</p>
   </header>
 
-  <!-- メインビジュアル -->
-  <div class="hero">
-    <h1>あなたのビジネスを次のステージへ</h1>
-    <p>ここにサービスやサイトのキャッチコピーが入ります。</p>
-    <a href="#contact" class="btn">お問い合わせはこちら</a>
-  </div>
+  <nav>
+    <ul>
+      <li><a href="#about">概要</a></li>
+      <li><a href="#works">作ったもの</a></li>
+      <li><a href="#contact">連絡先</a></li>
+    </ul>
+  </nav>
 
-  <!-- サービス・特徴 -->
-  <section id="service">
-    <h2>サービス・特徴</h2>
-    <div class="cards">
-      <div class="card">
-        <h3>特徴 01</h3>
-        <p>ここにサービスや商品の強み・特徴を説明する文章を入れます。</p>
-      </div>
-      <div class="card">
-        <h3>特徴 02</h3>
-        <p>ここにサービスや商品の強み・特徴を説明する文章を入れます。</p>
-      </div>
-      <div class="card">
-        <h3>特徴 03</h3>
-        <p>ここにサービスや商品の強み・特徴を説明する文章を入れます。</p>
-      </div>
-    </div>
-  </section>
+  <hr>
 
-  <!-- 概要 -->
-  <section id="about">
-    <h2>概要・プロフィール</h2>
-    <table class="info-table">
-      <tr>
-        <th>名称 / 屋号</th>
-        <td>〇〇株式会社（または個人名）</td>
-      </tr>
-      <tr>
-        <th>所在地</th>
-        <td>〒000-0000 都道府県市区町村〇〇 1-2-3</td>
-      </tr>
-      <tr>
-        <th>事業内容</th>
-        <td>Web制作 / コンサルティング / 〇〇の販売</td>
-      </tr>
-    </table>
-  </section>
+  <main>
+    <section id="about">
+      <h2>概要</h2>
+      <p>装飾をすべて捨てたWebサイトです。読み込みだけは爆速です。</p>
+    </section>
 
-  <!-- お問い合わせ -->
-  <section id="contact">
-    <h2>お問い合わせ</h2>
-    <div class="contact-box">
-      <p>ご質問やご相談など、お気軽にお問い合わせください。</p>
-      <a href="mailto:info@example.com" class="btn">メールを送る</a>
-    </div>
-  </section>
+    <section id="works">
+      <h2>作ったもの</h2>
+      <ul>
+        <li>テキストファイル</li>
+        <li>空のフォルダ</li>
+        <li>このページ</li>
+      </ul>
+    </section>
 
-  <!-- フッター -->
+    <section id="contact">
+      <h2>連絡先</h2>
+      <p>連絡は受け付けていません。</p>
+    </section>
+  </main>
+
+  <hr>
+
   <footer>
-    <p>&copy; 2026 サイト名 All Rights Reserved.</p>
+    <p><small>&copy; 2026 誰か</small></p>
   </footer>
 
 </body>
